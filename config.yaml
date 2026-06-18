@@ -1,0 +1,23 @@
+# KKU AI Usage Proxy — Configuration
+#
+# Copy this to config.yaml in your working directory, or specify with --config flag.
+# Environment variables override config file values.
+# Set KKU_API_KEY env var instead of committing your key here.
+
+listen: ":8080"
+
+upstream:
+  base_url: "{KKU API is here}"
+  # api_key: ""  # Leave empty to forward the client's own key.
+  #              # Set to inject key from proxy (clients won't need their own).
+  #              # Prefer: export KKU_API_KEY=your-key-here
+
+capture:
+  usage: true    # Extract prompt/completion/total tokens
+  quota: true    # Extract daily quota snapshot
+  latency: true  # Measure end-to-end latency
+
+storage:
+  sqlite:
+    path: "./kku-usage.db"
+    # Data is stored per calendar day. Quota resets daily at midnight.
